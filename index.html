@@ -1,0 +1,1377 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revathi Delight Bakery | Artisan Sweets & Treats - Beruas, Perak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #FFB6C1;
+            --cream: #FFF8DC;
+            --dark: #2C1810;
+            --light: #FFF5EE;
+            --gold: #DAA520;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 248, 220, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo::before { content: font-size: 2rem; }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--secondary); }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .cart-icon:hover { transform: scale(1.1); }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        .page.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Home Page */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.85), rgba(210, 105, 30, 0.7)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23FFF8DC" width="1200" height="800"/><path fill="%23FFB6C1" opacity="0.3" d="M0,400 Q300,300 600,400 T1200,400 L1200,800 L0,800 Z"/><circle cx="200" cy="200" r="100" fill="%23D2691E" opacity="0.1"/><circle cx="1000" cy="600" r="150" fill="%238B4513" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease;
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            animation: slideUp 1s ease 0.2s both;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            animation: slideUp 1s ease 0.4s both;
+        }
+        .btn:hover {
+            background: transparent;
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .featured-section {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        .subtitle {
+            color: var(--secondary);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.2);
+        }
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--accent), var(--cream));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-info { padding: 1.5rem; }
+        .product-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        .product-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        .add-to-cart {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .add-to-cart:hover { background: var(--secondary); }
+        
+        /* Shop Page */
+        .shop-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        .shop-header h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .shop-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* About Page */
+        .about-hero {
+            background: linear-gradient(135deg, var(--cream), var(--accent));
+            padding: 6rem 5%;
+            text-align: center;
+        }
+        .about-hero h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        .about-image {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .about-text h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .about-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .stat-label {
+            color: #777;
+            margin-top: 0.5rem;
+        }
+        
+        /* Gallery Page */
+        .gallery-header {
+            text-align: center;
+            padding: 4rem 5%;
+            background: var(--light);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            background: linear-gradient(135deg, var(--cream), var(--accent));
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        .gallery-item:hover { transform: scale(1.05); }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 2rem 1rem 1rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+        
+        /* Reviews Page */
+        .reviews-header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        .reviews-container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+            transition: transform 0.3s;
+        }
+        .review-card:hover { transform: translateX(10px); }
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-left: 3rem;
+        }
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        .review-text {
+            color: #555;
+            line-height: 1.8;
+            padding-left: 3rem;
+            font-style: italic;
+        }
+        .review-date {
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            padding-left: 3rem;
+        }
+        
+        /* Contact Page */
+        .contact-hero {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contact-info h2 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .contact-icon {
+            font-size: 1.5rem;
+            background: var(--cream);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-detail h3 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        .contact-detail p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+            transition: border-color 0.3s;
+            font-size: 1rem;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* Payment Guide */
+        .payment-guide {
+            background: linear-gradient(135deg, #f8f4e8, var(--cream));
+            padding: 5rem 5%;
+        }
+        .payment-guide-content { max-width: 1000px; margin: 0 auto; }
+        .payment-option {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        .payment-option h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        .payment-option p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .payment-option ul {
+            margin-left: 1.5rem;
+            color: #555;
+            line-height: 2;
+        }
+        .fee-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .best-for {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-left: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--cream);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .footer-section p,
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s;
+        }
+        .footer-section a:hover { color: var(--accent); }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: white;
+        }
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            color: #777;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-sidebar.open { right: 0; }
+        .cart-header {
+            padding: 1.5rem;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h2 { font-size: 1.5rem; }
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background: var(--cream);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .cart-item-details { flex: 1; }
+        .cart-item-name {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .cart-item-price {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .qty-btn {
+            width: 25px;
+            height: 25px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid #eee;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .checkout-btn:hover { background: var(--primary); }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+            display: none;
+        }
+        .overlay.active { display: block; }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 3000;
+            transition: transform 0.3s;
+            font-weight: 600;
+        }
+        .notification.show { transform: translateX(-50%) translateY(0); }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-grid,
+            .contact-container { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo" onclick="showPage('home')">Revathi Delight</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+            <li><a href="#" onclick="showPage('about')">About</a></li>
+            <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+            <li><a href="#" onclick="showPage('reviews')">Reviews</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            <li><span class="cart-icon" onclick="toggleCart()">&#128722;<span class="cart-count" id="cartCount">0</span></span></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Shopping Cart -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">&#10005;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div style="text-align: center; padding: 3rem; color: #999;">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">RM0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Order via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">Item added to cart!</div>
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="home">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Revathi Delight Bakery</h1>
+                <p>Handcrafted with Love, Baked to Perfection in Beruas, Perak</p>
+                <a href="#" class="btn" onclick="showPage('shop')">Order Now</a>
+            </div>
+        </div>
+
+        <div class="featured-section">
+            <h2 class="section-title">Our Specialties</h2>
+            <p class="subtitle">Indulge in our finest creations</p>
+            <div class="products-grid" id="featuredProducts"></div>
+        </div>
+
+        <div class="featured-section" style="background: var(--light);">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Fresh Daily</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Unique Recipes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHOP PAGE -->
+    <div class="page" id="shop">
+        <div class="shop-header">
+            <h1>Our Shop</h1>
+            <p>Fresh from the oven to your doorstep in Beruas & surrounding areas</p>
+        </div>
+
+        <div class="shop-filters">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('brownies')">Brownies</button>
+            <button class="filter-btn" onclick="filterProducts('cheesecake')">Cheesecake</button>
+            <button class="filter-btn" onclick="filterProducts('panna-cotta')">Panna Cotta</button>
+            <button class="filter-btn" onclick="filterProducts('cream-puff')">Cream Puffs</button>
+        </div>
+
+        <div class="featured-section">
+            <div class="products-grid" id="shopProducts"></div>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div class="page" id="about">
+        <div class="about-hero">
+            <h1>Our Story</h1>
+            <p>A legacy of sweetness and tradition from Beruas, Perak</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-grid">
+                <div class="about-image">&#128105;&#8205;&#127859;</div>
+                <div class="about-text">
+                    <h2>Passion in Every Bite</h2>
+                    <p>Founded in 2015 in the heart of Beruas, Perak, Revathi Delight Bakery began as a small home kitchen with a big dream. What started as baking treats for family and friends quickly grew into a beloved local bakery known for our signature brownies and authentic cheesecakes.</p>
+                    <p>Our founder, Revathi, believes that baking is an art form that brings people together. Every recipe is crafted with premium ingredients, traditional techniques, and a whole lot of love.</p>
+                    <p>Today, we continue to handcraft each item in small batches to ensure the highest quality and freshness for our cherished customers across Perak and beyond.</p>
+                </div>
+            </div>
+
+            <div class="about-grid" style="direction: rtl;">
+                <div class="about-image" style="direction: ltr; background: linear-gradient(135deg, var(--secondary), var(--gold));">&#127850;</div>
+                <div class="about-text" style="direction: ltr;">
+                    <h2>Our Promise</h2>
+                    <p>We source only the finest ingredients - Belgian chocolate for our brownies, fresh local strawberries for our panna cotta, and premium cream cheese for our cheesecakes. No preservatives, no shortcuts, just honest baking.</p>
+                    <p>Our team of skilled bakers arrives before dawn each day to prepare fresh batches, ensuring that every item you receive was made within hours of your purchase.</p>
+                </div>
+            </div>
+
+            <div class="stats" style="margin-top: 4rem;">
+                <div class="stat-item">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Skilled Bakers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Natural Ingredients</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div class="page" id="gallery">
+        <div class="gallery-header">
+            <h1 class="section-title">Sweet Moments</h1>
+            <p class="subtitle">A visual feast of our creations</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <!-- REVIEWS PAGE -->
+    <div class="page" id="reviews">
+        <div class="reviews-header">
+            <h1>Customer Love</h1>
+            <p>See what our sweet community has to say</p>
+        </div>
+        <div class="reviews-container" id="reviewsContainer"></div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div class="page" id="contact">
+        <div class="contact-hero">
+            <h1>Get in Touch</h1>
+            <p>We'd love to hear from you</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Visit Us</h2>
+                
+                <div class="contact-detail">
+                    <div class="contact-icon">&#128205;</div>
+                    <div>
+                        <h3>Address</h3>
+                        <p>No. 28 Jalan Taiping<br>32700 Beruas, Perak<br>Malaysia</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">&#128222;</div>
+                    <div>
+                        <h3>Phone / WhatsApp</h3>
+                        <p>016-364 5032<br>Mon-Sat, 8am - 8pm</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">&#9993;</div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>revathidelightbakery@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">&#128336;</div>
+                    <div>
+                        <h3>Opening Hours</h3>
+                        <p>Monday - Saturday: 8:00 AM - 8:00 PM<br>Sunday: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">&#128241;</div>
+                    <div>
+                        <h3>Follow Us</h3>
+                        <p>
+                            <a href="https://www.tiktok.com/@chefrevathi_rdbbakery" target="_blank" style="color: var(--secondary); text-decoration: none; font-weight: 600;">TikTok: @chefrevathi_rdbbakery</a><br>
+                            <a href="https://www.instagram.com/revathi_delights_bakery" target="_blank" style="color: var(--secondary); text-decoration: none; font-weight: 600;">Instagram: @revathi_delights_bakery</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2 style="color: var(--primary); margin-bottom: 1.5rem;">Send us a Message</h2>
+                <form onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" required placeholder="Order Inquiry">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" required placeholder="Tell us what you need..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; border: none;">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Payment Guide Section -->
+        <div class="payment-guide">
+            <div class="payment-guide-content">
+                <h2 class="section-title" style="text-align: center; display: block; margin-bottom: 3rem;">Payment Options for Your Bakery</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    Currently, this website sends orders via WhatsApp. To accept automatic online payments, connect one of these Malaysian payment gateways:
+                </p>
+
+                <div class="payment-option">
+                    <h3>1. Billplz (Recommended) <span class="best-for">Easiest Setup</span></h3>
+                    <p>Malaysian payment gateway supporting FPX online banking, DuitNow QR, Touch n Go, GrabPay, and credit cards.</p>
+                    <ul>
+                        <li><strong>Website:</strong> billplz.com</li>
+                        <li><strong>Fees:</strong> RM0.70 per FPX, ~1.0% for e-wallets</li>
+                        <li><strong>Payout:</strong> Next business day to your bank</li>
+                        <li><strong>Best for:</strong> Local customers who prefer FPX</li>
+                    </ul>
+                    <span class="fee-tag">Lowest Fees</span>
+                </div>
+
+                <div class="payment-option">
+                    <h3>2. Razorpay Curlec <span class="best-for">Most Features</span></h3>
+                    <p>Major payment gateway in Malaysia. Supports FPX, DuitNow, cards, and international payments.</p>
+                    <ul>
+                        <li><strong>Website:</strong> curlec.com</li>
+                        <li><strong>Fees:</strong> 2.5-2.8% for cards, 1.5% or RM1 for FPX</li>
+                        <li><strong>Best for:</strong> Growing businesses with analytics</li>
+                    </ul>
+                    <span class="fee-tag">Trusted by 1000+ Businesses</span>
+                </div>
+
+                <div class="payment-option">
+                    <h3>3. Stripe Malaysia <span class="best-for">International</span></h3>
+                    <p>Global payment processor supporting MYR and FPX payments.</p>
+                    <ul>
+                        <li><strong>Website:</strong> stripe.com/my</li>
+                        <li><strong>Fees:</strong> 3% + RM1.00 per transaction</li>
+                        <li><strong>Best for:</strong> Accepting international cards</li>
+                    </ul>
+                    <span class="fee-tag">Global Trust</span>
+                </div>
+
+                <div style="background: white; border-radius: 15px; padding: 2rem; margin-top: 2rem; border: 2px dashed var(--secondary);">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Quick Start Steps:</h3>
+                    <ol style="margin-left: 1.5rem; color: #555; line-height: 2.2;">
+                        <li>Choose Billplz (easiest) or Razorpay Curlec</li>
+                        <li>Sign up with business details and bank account</li>
+                        <li>Get API keys from dashboard</li>
+                        <li>Ask a web developer to connect to this website</li>
+                        <li>Test with RM1, then go live!</li>
+                    </ol>
+                    <p style="margin-top: 1rem; color: #888; font-size: 0.9rem;">
+                        <strong>Note:</strong> You need a Malaysian business bank account and SSM registration to apply.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Revathi Delight</h3>
+                <p>No. 28 Jalan Taiping<br>32700 Beruas, Perak<br>Handcrafted bakery bringing joy through every bite.</p>
+                <div class="social-links">
+                    <a href="https://www.tiktok.com/@chefrevathi_rdbbakery" target="_blank" title="TikTok">&#127925;</a>
+                    <a href="https://www.instagram.com/revathi_delights_bakery" target="_blank" title="Instagram">&#128247;</a>
+                    <a href="https://wa.me/60163645032" target="_blank" title="WhatsApp">&#128172;</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#" onclick="showPage('shop')">Shop</a></p>
+                <p><a href="#" onclick="showPage('about')">About Us</a></p>
+                <p><a href="#" onclick="showPage('gallery')">Gallery</a></p>
+                <p><a href="#" onclick="showPage('contact')">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>&#128222; 016-364 5032</p>
+                <p>&#9993; revathidelightbakery@gmail.com</p>
+                <p>&#128205; No. 28 Jalan Taiping, 32700 Beruas, Perak</p>
+                <p style="margin-top: 1rem;">
+                    <a href="https://www.tiktok.com/@chefrevathi_rdbbakery" target="_blank">TikTok</a> | 
+                    <a href="https://www.instagram.com/revathi_delights_bakery" target="_blank">Instagram</a>
+                </p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p> 2026 Revathi Delight Bakery. All rights reserved. Made with love in Beruas, Perak</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data with RM pricing
+        const products = [
+            { id: 1, name: "Classic Fudge Brownies", category: "brownies", price: 12, emoji: "&#127851;", description: "Rich, dense, and intensely chocolatey with a crackly top", featured: true },
+            { id: 2, name: "Walnut Brownies", category: "brownies", price: 14, emoji: "&#129372;", description: "Classic brownies loaded with crunchy walnuts", featured: true },
+            { id: 3, name: "New York Cheesecake", category: "cheesecake", price: 85, emoji: "&#127856;", description: "Creamy, tangy, and perfectly dense with graham crust", featured: true },
+            { id: 4, name: "Strawberry Panna Cotta", category: "panna-cotta", price: 18, emoji: "&#127827;", description: "Silky Italian custard with fresh strawberry compote", featured: true },
+            { id: 5, name: "Vanilla Cream Puffs", category: "cream-puff", price: 10, emoji: "&#127849;", description: "Light choux pastry filled with vanilla bean cream", featured: true },
+            { id: 6, name: "Chocolate Cream Puffs", category: "cream-puff", price: 11, emoji: "&#127849;", description: "Choux pastry filled with rich chocolate ganache", featured: false },
+            { id: 7, name: "Blueberry Cheesecake", category: "cheesecake", price: 90, emoji: "&#127827;", description: "Topped with fresh blueberry compote and lemon zest", featured: false },
+            { id: 8, name: "Caramel Brownies", category: "brownies", price: 15, emoji: "&#127851;", description: "Swirled with salted caramel and sea salt flakes", featured: false }
+        ];
+
+        // Reviews Data
+        const reviews = [
+            { name: "Priya Sharma", rating: 5, text: "The brownies are absolutely divine! Rich, fudgy, and perfectly sweet. Revathi Delight has become our family's go-to for all celebrations in Beruas.", date: "2 days ago" },
+            { name: "Arun Kumar", rating: 5, text: "Best cheesecake in Perak, hands down. The texture is perfectly creamy and the flavor is authentic. Highly recommend the New York style!", date: "1 week ago" },
+            { name: "Meera Rajan", rating: 5, text: "The strawberry panna cotta is like a cloud of happiness. So silky and the strawberry compote is clearly made with fresh berries. Will order again!", date: "2 weeks ago" },
+            { name: "Vikram Patel", rating: 4, text: "Great cream puffs! Light, airy pastry with generous filling. Delivery was prompt around Beruas area and packaging kept everything fresh.", date: "3 weeks ago" },
+            { name: "Lakshmi Nair", rating: 5, text: "Ordered a custom birthday cake and brownies platter. Everything was stunning and delicious. The attention to detail in decoration was impressive!", date: "1 month ago" }
+        ];
+
+        // Gallery Data
+        const galleryItems = [
+            { emoji: "&#127874;", title: "Custom Birthday Cakes", desc: "Made to order" },
+            { emoji: "&#127849;", title: "Cupcake Collection", desc: "Assorted flavors" },
+            { emoji: "&#127850;", title: "Cookie Platter", desc: "Freshly baked daily" },
+            { emoji: "&#129360;", title: "Pastry Selection", desc: "Buttery & flaky" },
+            { emoji: "&#127849;", title: "Donut Bar", desc: "Glazed & filled" },
+            { emoji: "&#127856;", title: "Layer Cakes", desc: "For celebrations" },
+            { emoji: "&#127874;", title: "Wedding Cakes", desc: "Elegant designs" },
+            { emoji: "&#127854;", title: "Dessert Cups", desc: "Individual treats" },
+            { emoji: "&#127851;", title: "Chocolate Art", desc: "Handcrafted" }
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedProducts();
+            renderShopProducts('all');
+            renderGallery();
+            renderReviews();
+        });
+
+        // Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('navLinks').classList.remove('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Cart Functions
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCart();
+            showNotification(product.name + ' added to cart!');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div style="text-align: center; padding: 3rem; color: #999;">Your cart is empty</div>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">${item.emoji}</div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">RM${item.price}</div>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" style="background: none; border: none; cursor: pointer; font-size: 1.2rem;">&#128465;</button>
+                    </div>
+                `).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = 'RM' + total;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderSummary = cart.map(item => item.name + ' x' + item.quantity + ' = RM' + (item.price * item.quantity)).join('\\n');
+            const message = 'Hi Revathi Delight Bakery! I would like to place an order:\\n\\n' + orderSummary + '\\n\\nTotal: RM' + total + '\\n\\nPlease confirm my order. Thank you!';
+            const encodedMessage = encodeURIComponent(message);
+            
+            if (confirm('Your order total is RM' + total + '.\\n\\nSend this order via WhatsApp to 016-364 5032?')) {
+                window.open('https://wa.me/60163645032?text=' + encodedMessage, '_blank');
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+
+        // Render Functions
+        function renderFeaturedProducts() {
+            const featured = products.filter(p => p.featured);
+            document.getElementById('featuredProducts').innerHTML = featured.map(product => createProductCard(product)).join('');
+        }
+
+        function renderShopProducts(category) {
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            document.getElementById('shopProducts').innerHTML = filtered.map(product => createProductCard(product)).join('');
+        }
+
+        function createProductCard(product) {
+            return `
+                <div class="product-card">
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="price">RM${product.price}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderShopProducts(category);
+        }
+
+        function renderGallery() {
+            document.getElementById('galleryGrid').innerHTML = galleryItems.map(item => `
+                <div class="gallery-item">
+                    ${item.emoji}
+                    <div class="gallery-overlay">
+                        <h3>${item.title}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderReviews() {
+            document.getElementById('reviewsContainer').innerHTML = reviews.map(review => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">${review.name}</span>
+                        <span class="stars">${'&#9733;'.repeat(review.rating)}${'&#9734;'.repeat(5-review.rating)}</span>
+                    </div>
+                    <div class="review-text">${review.text}</div>
+                    <div class="review-date">${review.date}</div>
+                </div>
+            `).join('');
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            const whatsappMessage = 'Hi Revathi Delight Bakery!\\n\\nNew message from your website:\\n\\nName: ' + name + '\\nEmail: ' + email + '\\nSubject: ' + subject + '\\n\\nMessage:\\n' + message;
+            const encodedMsg = encodeURIComponent(whatsappMessage);
+            alert('Thank you for your message! We will get back to you within 24 hours.\\n\\nYou can also WhatsApp us directly at 016-364 5032 for faster response.');
+            window.open('https://wa.me/60163645032?text=' + encodedMsg, '_blank');
+            e.target.reset();
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 30px rgba(139, 69, 19, 0.2)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(139, 69, 19, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>'''
+
+# Save the file
+with open('/mnt/agents/output/index.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("Website file created successfully!")
+print(f"File saved to: /mnt/agents/output/index.html")
+print(f"File size: {len(html_content)} characters")
